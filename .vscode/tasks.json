@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/ImageUploadLambda/ImageUploadLambda.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run-lambda-test-tool",
+      "dependsOn": "build",
+      "command": "${env:USERPROFILE}/.dotnet/tools/dotnet-lambda-test-tool-8.0.exe",
+      "type": "process",
+      "args": ["--port", "5050"],
+      "options": {
+        "cwd": "${workspaceFolder}/src/ImageUploadLambda/bin/Debug/net8.0",
+        "env": {
+          "BUCKET_NAME": "image-upload-bucket-ali-scim"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting",
+          "endsPattern": "Now listening on:"
+        }
+      }
+    }
+  ]
+}

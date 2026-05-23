@@ -1,0 +1,47 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Lambda Test Tool",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${env:USERPROFILE}/.dotnet/tools/.store/amazon.lambda.testtool-8.0/0.17.2/amazon.lambda.testtool-8.0/0.17.2/tools/net8.0/any/Amazon.Lambda.TestTool.dll",
+      "args": ["--port", "5050"],
+      "cwd": "${workspaceFolder}/src/ImageUploadLambda/bin/Debug/net8.0",
+      "stopAtEntry": false,
+      "env": {
+        "BUCKET_NAME": "image-upload-bucket-ali-scim"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Now listening on: (https?://\\S+)"
+      }
+    },
+    {
+      "name": "Attach to Lambda Test Tool",
+      "type": "coreclr",
+      "request": "attach",
+      "processId": "${command:pickProcess}"
+    },
+    {
+      "name": "Attach to SAM Remote (Docker)",
+      "type": "coreclr",
+      "request": "attach",
+      "processId": "1",
+      "pipeTransport": {
+        "pipeProgram": "docker",
+        "pipeArgs": [
+          "exec",
+          "-i",
+          "serene_sutherland"
+        ],
+        "debuggerPath": "/vsdbg/vsdbg",
+        "pipeCwd": "${workspaceFolder}"
+      },
+      "sourceFileMap": {
+        "/var/task": "${workspaceFolder}"
+      }
+    }
+  ]
+}

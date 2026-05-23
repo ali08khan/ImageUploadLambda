@@ -1,0 +1,43 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Resources:
+
+  ImageUploadFunction:
+    Type: AWS::Serverless::Function
+
+    Properties:
+      FunctionName: image-upload-function
+
+      Runtime: dotnet8
+
+      CodeUri: .
+
+      MemorySize: 512
+
+      Timeout: 30
+
+      Handler: ImageUploadLambda::ImageUploadLambda.Function::FunctionHandler
+
+      Policies:
+        - AWSLambdaBasicExecutionRole
+
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action:
+                - s3:PutObject
+              Resource:
+                - arn:aws:s3:::image-upload-bucket-ali-scim/*
+
+      Environment:
+        Variables:
+          BUCKET_NAME: image-upload-bucket-ali-scim
+
+      Events:
+        UploadApi:
+          Type: Api
+
+          Properties:
+            Path: /upload
+            Method: post

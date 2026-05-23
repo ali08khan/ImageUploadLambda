@@ -1,0 +1,31 @@
+## .NET build artifacts
+bin/
+obj/
+
+## AWS SAM build artifacts
+.aws-sam/
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+## Visual Studio / Rider
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+
+## VS Code (keep settings, ignore workspace-specific)
+.vscode/*.log
+
+## Claude Code
+.claude/
+
+## OS
+.DS_Store
+Thumbs.db
